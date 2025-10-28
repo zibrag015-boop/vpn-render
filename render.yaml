@@ -1,0 +1,6 @@
+﻿services:
+  - type: web
+    name: vpn-render
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
