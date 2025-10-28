@@ -1,0 +1,17 @@
+﻿version: '3.8'
+services:
+  wireguard:
+    image: weejewel/wg-easy
+    environment:
+      - WG_HOST=vpn-render-ezk7.onrender.com
+      - PASSWORD=mypassword123
+      - WG_DEFAULT_ADDRESS=10.0.0.x
+      - WG_ALLOWED_IPS=0.0.0.0/0
+      - WG_PERSISTENT_KEEPALIVE=25
+      - UI_LISTEN_PORT=51821
+    ports:
+      - "51820:51820/udp"
+      - "51821:51821/tcp"
+    volumes:
+      - ./wg-easy-data:/etc/wireguard
+    restart: always
